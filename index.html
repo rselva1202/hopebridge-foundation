@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HopeBridge Foundation — Together, We Create Change</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f7faf9;color:#17352e}
+nav{position:sticky;top:0;background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 18px rgba(0,0,0,.08);z-index:9}
+.logo{font-size:28px;font-weight:800;color:#0e7a6b}.logo span{color:#f59e0b}
+.links a{margin-left:28px;text-decoration:none;color:#17352e;font-weight:600}
+.btn{background:#f59e0b;color:#fff!important;padding:11px 22px;border-radius:30px}
+.hero{background:linear-gradient(120deg,#0b3b4f,#0e7a6b 60%,#14b8a6);color:#fff;padding:95px 7% 85px}
+.hero h1{font-size:58px;line-height:1.12;max-width:760px}
+.hero p{font-size:20px;line-height:1.65;max-width:680px;margin:24px 0 34px;color:#e0f2f1}
+.hero a{display:inline-block;background:#fff;color:#0e7a6b;padding:15px 30px;border-radius:32px;text-decoration:none;font-weight:800;margin-right:14px}
+.hero a.alt{background:transparent;color:#fff;border:2px solid #fff}
+.stats{display:flex;gap:22px;padding:0 7%;margin-top:30px}
+.stat{flex:1;background:#fff;border-radius:18px;padding:26px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.10)}
+.stat b{font-size:36px;color:#0e7a6b;display:block}.stat span{color:#5b6b66;font-weight:600}
+section{padding:78px 7%}
+h2{font-size:40px;margin-bottom:14px}.sub{color:#5b6b66;font-size:18px;line-height:1.65;max-width:780px;margin-bottom:38px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:20px;padding:32px;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.icon{font-size:42px;margin-bottom:16px}.card h3{font-size:23px;margin-bottom:10px}.card p{color:#5b6b66;line-height:1.65}
+.about{background:#e8f5f1}
+.volunteer{background:linear-gradient(120deg,#f59e0b,#f97316);color:#fff;text-align:center}
+.volunteer p{max-width:720px;margin:0 auto 28px;font-size:19px;line-height:1.65}
+.volunteer a{background:#fff;color:#ea580c;padding:15px 32px;border-radius:32px;text-decoration:none;font-weight:800}
+footer{background:#0b2e2a;color:#cfe8e2;padding:48px 7%;display:flex;justify-content:space-between;line-height:1.8}
+footer b{color:#fff;font-size:22px}
+
+/* --- Motion & effects (21st.dev / ReactBits inspired) --- */
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:blob 9s ease-in-out infinite alternate}
+.hero::before{width:460px;height:460px;background:#2dd4bf;right:-90px;top:-140px}
+.hero::after{width:380px;height:380px;background:#f59e0b;right:260px;bottom:-190px;animation-delay:-4s}
+@keyframes blob{from{transform:translateY(0) scale(1)}to{transform:translateY(46px) scale(1.14)}}
+.hero>*{position:relative;z-index:2}
+.hero h1{background:linear-gradient(90deg,#fff,#99f6e4,#fde68a,#fff);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.float-cards{position:absolute!important;right:6%;top:110px;width:330px;z-index:3}
+.glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(14px);border-radius:20px;padding:20px 22px;margin-bottom:18px;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.18);animation:floaty 5s ease-in-out infinite}
+.glass:nth-child(2){margin-left:52px;animation-delay:-1.6s}
+.glass:nth-child(3){margin-left:14px;animation-delay:-3.1s}
+.glass b{font-size:21px;display:block;margin-bottom:5px}.glass span{color:#d7f3ee;line-height:1.5}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.marquee{overflow:hidden;background:#0b2e2a;color:#99f6e4;padding:15px 0;font-weight:800;letter-spacing:1px;white-space:nowrap}
+.marquee div{display:inline-block;animation:scroll 22s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{transition:transform .35s ease,box-shadow .35s ease;position:relative;overflow:hidden;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(20,184,166,.16),transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+.card:hover{transform:translateY(-10px);box-shadow:0 24px 44px rgba(14,122,107,.20)}
+.card:hover::before{transform:translateX(120%)}
+.card:hover .icon{animation:bounce .6s ease}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px) scale(1.08)}}
+.stat{transition:transform .3s ease}.stat:hover{transform:translateY(-7px) scale(1.02)}
+.hero a,.volunteer a{transition:transform .25s ease,box-shadow .25s ease}
+.hero a:hover,.volunteer a:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.22)}
+@media(max-width:1000px){.float-cards{display:none}.cards{grid-template-columns:1fr}.stats{flex-direction:column}}
+</style></head><body>
+<nav><div class="logo">Hope<span>Bridge</span> Foundation</div>
+<div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#impact">Impact</a><a href="#contact" class="btn">Volunteer</a></div></nav>
+
+<header class="hero" id="home">
+<h1>Together, We Create Change That Lasts.</h1>
+<p>HopeBridge Foundation supports children, families and communities through education, health awareness, skill development and volunteer-led social initiatives across India.</p>
+<a href="#programs">Explore Our Programs</a><a class="alt" href="#about">Know More</a>
+
+<div class="float-cards">
+<div class="glass"><b>📚 Education for Every Child</b><span>Learning support reaching 4,200+ students</span></div>
+<div class="glass"><b>🤝 850+ Volunteers</b><span>Students &amp; professionals creating change together</span></div>
+<div class="glass"><b>🌱 Green Communities</b><span>Clean-up drives &amp; tree plantation every month</span></div>
+</div>
+</header>
+<div class="marquee"><div>EDUCATION ✦ DIGITAL LITERACY ✦ HEALTH AWARENESS ✦ SKILL DEVELOPMENT ✦ GREEN COMMUNITY ✦ VOLUNTEERING ✦ EDUCATION ✦ DIGITAL LITERACY ✦ HEALTH AWARENESS ✦ SKILL DEVELOPMENT ✦ GREEN COMMUNITY ✦ VOLUNTEERING ✦&nbsp;</div></div>
+
+
+<div class="stats" id="impact">
+<div class="stat"><b>12,500+</b><span>Lives Reached</span></div>
+<div class="stat"><b>850+</b><span>Active Volunteers</span></div>
+<div class="stat"><b>120+</b><span>Community Programs</span></div>
+<div class="stat"><b>18</b><span>Cities Covered</span></div>
+</div>
+
+<section class="about" id="about">
+<h2>About Us</h2>
+<p class="sub">We believe small actions, done consistently by many people, can transform communities. HopeBridge connects students, professionals and local volunteers with meaningful social work — from teaching children and digital literacy to clean-up drives and awareness campaigns. Our goal is simple: help people help people.</p>
+<div class="cards">
+<div class="card"><div class="icon">🎯</div><h3>Our Mission</h3><p>To make volunteering easy, organised and impactful for everyone who wants to give back to society.</p></div>
+<div class="card"><div class="icon">👁️</div><h3>Our Vision</h3><p>A society where every child learns, every family is supported and every community grows together.</p></div>
+<div class="card"><div class="icon">🤝</div><h3>Our Values</h3><p>Compassion, transparency, teamwork and respect guide every program we run and every person we serve.</p></div>
+</div></section>
+
+<section id="programs">
+<h2>Our Programs &amp; Services</h2>
+<p class="sub">Practical initiatives designed around real community needs, powered by volunteers and technology.</p>
+<div class="cards">
+<div class="card"><div class="icon">📚</div><h3>Education Support</h3><p>Free learning support, study materials and mentoring for school children from underprivileged families.</p></div>
+<div class="card"><div class="icon">💻</div><h3>Digital Literacy</h3><p>Basic computer, internet safety and AI awareness sessions for students, women and senior citizens.</p></div>
+<div class="card"><div class="icon">🩺</div><h3>Health Awareness</h3><p>Community health camps, hygiene awareness and mental-wellness sessions with local partners.</p></div>
+<div class="card"><div class="icon">🌱</div><h3>Green Community</h3><p>Tree plantation, clean-up drives and waste-segregation awareness for cleaner neighbourhoods.</p></div>
+<div class="card"><div class="icon">🛠️</div><h3>Skill Development</h3><p>Career guidance, communication skills and job-readiness training for youth and first-generation learners.</p></div>
+<div class="card"><div class="icon">🍲</div><h3>Food &amp; Relief Support</h3><p>Food distribution and essential support for families during emergencies and difficult times.</p></div>
+</div></section>
+
+<section class="volunteer" id="contact">
+<h2>Become a Volunteer</h2>
+<p>Your time can change a life. Join HopeBridge as a volunteer, mentor or community partner and be part of a movement built on kindness and action.</p>
+<a href="#home">Join Us Today</a>
+</section>
+
+<footer>
+<div><b>HopeBridge Foundation</b><br>Together, we create change.</div>
+<div>Home &nbsp; About &nbsp; Programs &nbsp; Impact &nbsp; Volunteer<br>© 2026 HopeBridge Foundation. All rights reserved.</div>
+</footer>
+
+<script>
+// Scroll reveal (ReactBits-style)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('section,.card,.stat').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*0.12+'s';io.observe(el)});
+// Animated counters
+document.querySelectorAll('.stat b').forEach(el=>{
+  const target=parseInt(el.textContent.replace(/[^0-9]/g,''));const plus=el.textContent.includes('+');
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.disconnect();
+    let n=0;const step=Math.max(1,Math.round(target/55));
+    const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t)}
+      el.textContent=n.toLocaleString('en-IN')+(plus?'+':'')},28)}),{threshold:.5});
+  cio.observe(el)});
+</script>
+</body></html>
