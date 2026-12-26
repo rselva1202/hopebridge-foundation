@@ -259,9 +259,9 @@ document.querySelectorAll('.card,.tile,.quote').forEach(el=>{
 <script>
 // Frame-by-frame scroll background: 120 frames in 6 sprite sheets
 const cv=document.getElementById('bgCanvas'),ctx=cv.getContext('2d');
-const COLS=4,ROWS=5,PER=20,FRAMES=120,FW=960,FH=540;
+const COLS=4,ROWS=5,PER=20,FRAMES=240,FW=854,FH=480;
 const sheets=[];
-for(let i=1;i<=6;i++){const im=new Image();im.src='sheet0'+i+'.jpg';sheets.push(im)}
+for(let i=1;i<=12;i++){const im=new Image();im.src='sheet'+String(i).padStart(2,'0')+'.jpg';sheets.push(im)}
 function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;draw(cur)}
 addEventListener('resize',size);
 let target=0,cur=0,last=-1;
@@ -281,6 +281,6 @@ function draw(t){
 }
 sheets.forEach(im=>im.onload=()=>{last=-1;draw(cur)});
 size();
-(function loop(){cur+=(target-cur)*0.09;draw(cur);requestAnimationFrame(loop)})();
+(function loop(){cur+=(target-cur)*0.14;draw(cur);requestAnimationFrame(loop)})();
 </script>
 </body></html>
