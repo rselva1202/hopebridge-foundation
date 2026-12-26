@@ -131,6 +131,16 @@ footer{background:rgba(11,46,42,.92);margin:26px 4%;border-radius:28px}
  footer{flex-direction:column;gap:14px;padding:34px 22px;margin:16px 12px;border-radius:22px}
  .film-text h2{font-size:34px}
 }
+
+/* --- Card animations visible on mobile too --- */
+.reveal{transform:translateY(54px) scale(.96)}
+.card .icon,.tile .big{display:inline-block;animation:iconFloat 3s ease-in-out infinite}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(hover:none){
+ .card::before{animation:shineSweep 3.6s ease-in-out infinite}
+ @keyframes shineSweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+ .card:active,.tile:active,.quote:active,.stat:active{transform:scale(.97)}
+}
 </style></head><body><div id="progress"></div><canvas id="bgCanvas"></canvas><div id="bgShade"></div>
 <nav><div class="logo">Hope<span>Bridge</span> Foundation</div>
 <div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#impact">Impact</a><a href="#contact" class="btn">Volunteer</a></div></nav>
@@ -220,7 +230,7 @@ footer{background:rgba(11,46,42,.92);margin:26px 4%;border-radius:28px}
 
 <script>
 // Scroll reveal (ReactBits-style)
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.14});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('section,.card,.stat').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*0.12+'s';io.observe(el)});
 // Animated counters
 document.querySelectorAll('.stat b').forEach(el=>{
