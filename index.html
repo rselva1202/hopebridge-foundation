@@ -84,6 +84,17 @@ section.visible h2::after{width:72px}
 .faq summary{font-weight:800;cursor:pointer;font-size:18px}
 .faq p{color:#5b6b66;line-height:1.65;margin-top:12px}
 @media(max-width:1000px){.gallery,.testi{grid-template-columns:1fr}}
+
+/* --- Scroll film: frame-by-frame background --- */
+.film{height:340vh;position:relative;padding:0}
+.film-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+#filmCanvas{width:100%;height:100%;display:block}
+.film-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0 8%;pointer-events:none;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+.film-text h2{font-size:54px;color:#fff}
+.film-text h2::after{display:none}
+.film-text p{font-size:21px;max-width:700px;line-height:1.6;margin-top:16px}
+.film-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);color:#fff;font-weight:800;letter-spacing:2px;animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translate(-50%,0);opacity:.65}50%{transform:translate(-50%,10px);opacity:1}}
 </style></head><body><div id="progress"></div>
 <nav><div class="logo">Hope<span>Bridge</span> Foundation</div>
 <div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#impact">Impact</a><a href="#contact" class="btn">Volunteer</a></div></nav>
@@ -101,6 +112,14 @@ section.visible h2::after{width:72px}
 </header>
 <div class="marquee"><div>EDUCATION ✦ DIGITAL LITERACY ✦ HEALTH AWARENESS ✦ SKILL DEVELOPMENT ✦ GREEN COMMUNITY ✦ VOLUNTEERING ✦ EDUCATION ✦ DIGITAL LITERACY ✦ HEALTH AWARENESS ✦ SKILL DEVELOPMENT ✦ GREEN COMMUNITY ✦ VOLUNTEERING ✦&nbsp;</div></div>
 
+
+
+<section class="film" id="film">
+<div class="film-sticky">
+<canvas id="filmCanvas"></canvas>
+<div class="film-text"><h2 id="filmTitle">Every Change Begins With One Step</h2><p id="filmSub">Scroll down and watch a community come together, frame by frame.</p></div>
+<div class="film-hint">SCROLL ↓</div>
+</div></section>
 
 <div class="stats" id="impact">
 <div class="stat"><b>12,500+</b><span>Lives Reached</span></div>
@@ -194,5 +213,77 @@ document.querySelectorAll('.card,.tile,.quote').forEach(el=>{
   const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
   el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
  el.addEventListener('mouseleave',()=>el.style.transform='')});
+</script>
+
+<script>
+// ===== Scroll film: AI-video-style frame sequence driven by scroll =====
+const cv=document.getElementById('filmCanvas'),ctx=cv.getContext('2d');
+const film=document.getElementById('film'),fTitle=document.getElementById('filmTitle'),fSub=document.getElementById('filmSub');
+function size(){cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio}
+addEventListener('resize',()=>{size();draw()});size();
+const lerp=(a,b,t)=>a+(b-a)*t;
+const mix=(c1,c2,t)=>c1.map((v,i)=>Math.round(lerp(v,c2[i],t)));
+const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
+const phases=[
+ [0.00,"Every Change Begins With One Step","Scroll down and watch a community come together, frame by frame."],
+ [0.30,"Education Lights the Way","Books, mentors and classrooms open doors for every child."],
+ [0.58,"Hands Join. Bridges Rise.","Volunteers connect people, resources and hope."],
+ [0.84,"Together, We Create Change","12,500+ lives reached — and this is only the beginning."]];
+function draw(){
+ const r=film.getBoundingClientRect();
+ const total=film.offsetHeight-innerHeight;
+ const t=Math.min(1,Math.max(0,-r.top/total));
+ const W=cv.width,H=cv.height,d=devicePixelRatio;
+ // sky: dawn -> day -> golden
+ const top=mix(mix([11,43,74],[14,116,144],Math.min(1,t*1.6)),[124,58,237],Math.max(0,t-.72)*2.2);
+ const bot=mix(mix([249,115,22],[125,211,252],Math.min(1,t*1.6)),[245,158,11],Math.max(0,t-.72)*2.2);
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,rgb(top));g.addColorStop(1,rgb(bot));
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // stars fade out
+ ctx.fillStyle='rgba(255,255,255,'+Math.max(0,.85-t*2.4)+')';
+ for(let i=0;i<90;i++){const x=(i*137.5)%W,y=(i*89.3)%(H*.55);ctx.beginPath();ctx.arc(x,y,1.6*d,0,7);ctx.fill()}
+ // sun rises
+ const sunX=W*.5,sunY=lerp(H*.86,H*.30,Math.min(1,t*1.25)),sunR=54*d;
+ const sg=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,sunR*4.2);
+ sg.addColorStop(0,'rgba(255,236,170,.95)');sg.addColorStop(.25,'rgba(253,186,116,.55)');sg.addColorStop(1,'rgba(253,186,116,0)');
+ ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#fde68a';ctx.beginPath();ctx.arc(sunX,sunY,sunR,0,7);ctx.fill();
+ // birds appear
+ if(t>.25){ctx.strokeStyle='rgba(15,40,50,'+Math.min(.8,(t-.25)*2)+')';ctx.lineWidth=2.4*d;
+  for(let i=0;i<7;i++){const bx=((i*230+t*900*d)%(W+200*d))-100*d,by=H*(.16+i*.045)+Math.sin(t*40+i)*8*d,s=13*d;
+   ctx.beginPath();ctx.moveTo(bx-s,by);ctx.quadraticCurveTo(bx-s/2,by-s*.7,bx,by);ctx.quadraticCurveTo(bx+s/2,by-s*.7,bx+s,by);ctx.stroke()}}
+ // hills (parallax layers)
+ const hill=(base,amp,col,ph)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,H);
+  for(let x=0;x<=W;x+=14*d){ctx.lineTo(x,base+Math.sin(x/(240*d)+ph+t*2.2)*amp)}ctx.lineTo(W,H);ctx.fill()};
+ hill(H*.78,26*d,'rgba(6,78,59,.55)',1);
+ hill(H*.86,20*d,'rgba(6,60,48,.8)',4);
+ // bridge arc builds with scroll
+ const bp=Math.min(1,Math.max(0,(t-.18)/.55));
+ ctx.strokeStyle='#fef3c7';ctx.lineWidth=9*d;ctx.lineCap='round';
+ ctx.beginPath();
+ for(let i=0;i<=60*bp;i++){const u=i/60,x=lerp(W*.06,W*.94,u),y=H*.84-Math.sin(u*Math.PI)*H*.20;
+  i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ ctx.stroke();
+ // bridge pillars + lamps
+ ctx.lineWidth=5*d;
+ for(let i=1;i<8;i++){const u=i/8;if(u>bp)break;const x=lerp(W*.06,W*.94,u),y=H*.84-Math.sin(u*Math.PI)*H*.20;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,H*.97);ctx.stroke();
+  ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(x,y-16*d,5*d,0,7);ctx.fill()}
+ // people walk across
+ const walk=Math.min(1,Math.max(0,(t-.45)/.5));
+ const cols=['#fff','#fde68a','#99f6e4','#fecdd3','#bfdbfe','#fed7aa','#ddd6fe','#bbf7d0'];
+ for(let i=0;i<8;i++){const u=Math.min(.97,walk*(0.25+i*.1));if(u<=0)continue;
+  const x=lerp(W*.06,W*.94,u),y=H*.84-Math.sin(u*Math.PI)*H*.20-14*d+Math.abs(Math.sin(t*90+i*2))*4*d;
+  ctx.fillStyle=cols[i];ctx.beginPath();ctx.arc(x,y-16*d,7*d,0,7);ctx.fill();
+  ctx.strokeStyle=cols[i];ctx.lineWidth=5*d;ctx.beginPath();ctx.moveTo(x,y-9*d);ctx.lineTo(x,y+9*d);ctx.stroke()}
+ // ground glow
+ ctx.fillStyle='rgba(4,47,46,.92)';ctx.fillRect(0,H*.965,W,H*.035);
+ // phase text
+ let cur=phases[0];phases.forEach(ph=>{if(t>=ph[0])cur=ph});
+ if(fTitle.textContent!==cur[1]){fTitle.textContent=cur[1];fSub.textContent=cur[2]}
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{draw();ticking=false})}},{passive:true});
+draw();
 </script>
 </body></html>
