@@ -58,7 +58,33 @@ footer b{color:#fff;font-size:22px}
 .hero a,.volunteer a{transition:transform .25s ease,box-shadow .25s ease}
 .hero a:hover,.volunteer a:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.22)}
 @media(max-width:1000px){.float-cards{display:none}.cards{grid-template-columns:1fr}.stats{flex-direction:column}}
-</style></head><body>
+
+/* --- V3: attractive cards + scroll motion --- */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#14b8a6,#f59e0b,#f97316);z-index:99}
+h2{position:relative;display:inline-block}
+h2::after{content:"";position:absolute;left:0;bottom:-8px;height:5px;width:0;border-radius:4px;background:linear-gradient(90deg,#14b8a6,#f59e0b);transition:width 1s ease .2s}
+section.visible h2::after{width:72px}
+.card{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#99f6e4,#fde68a) border-box}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tile{height:230px;border-radius:22px;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;transition:transform .4s ease;cursor:pointer}
+.tile:hover{transform:translateY(-10px) scale(1.02)}
+.tile .big{font-size:64px;position:absolute;top:22px;left:22px;transition:transform .4s ease}
+.tile:hover .big{transform:scale(1.18) rotate(-6deg)}
+.tile b{font-size:21px}.tile span{opacity:.92;line-height:1.45}
+.t1{background:linear-gradient(150deg,#0ea5e9,#0369a1)}.t2{background:linear-gradient(150deg,#f59e0b,#ea580c)}
+.t3{background:linear-gradient(150deg,#10b981,#065f46)}.t4{background:linear-gradient(150deg,#8b5cf6,#5b21b6)}
+.testi{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.quote{background:#fff;border-radius:22px;padding:30px;box-shadow:0 14px 34px rgba(0,0,0,.08);transition:transform .35s ease}
+.quote:hover{transform:translateY(-9px) rotate(-.6deg)}
+.quote .stars{color:#f59e0b;font-size:20px;letter-spacing:3px;margin-bottom:14px}
+.quote p{color:#44554f;line-height:1.7;font-style:italic}
+.quote b{display:block;margin-top:18px;color:#0e7a6b}.quote small{color:#7a8a84}
+.faq{max-width:840px}
+.faq details{background:#fff;border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:0 8px 22px rgba(0,0,0,.06)}
+.faq summary{font-weight:800;cursor:pointer;font-size:18px}
+.faq p{color:#5b6b66;line-height:1.65;margin-top:12px}
+@media(max-width:1000px){.gallery,.testi{grid-template-columns:1fr}}
+</style></head><body><div id="progress"></div>
 <nav><div class="logo">Hope<span>Bridge</span> Foundation</div>
 <div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#impact">Impact</a><a href="#contact" class="btn">Volunteer</a></div></nav>
 
@@ -104,6 +130,35 @@ footer b{color:#fff;font-size:22px}
 <div class="card"><div class="icon">🍲</div><h3>Food &amp; Relief Support</h3><p>Food distribution and essential support for families during emergencies and difficult times.</p></div>
 </div></section>
 
+
+<section>
+<h2>Our Work in Action</h2>
+<p class="sub">Every program is built with the community, for the community.</p>
+<div class="gallery">
+<div class="tile t1"><div class="big">🎒</div><b>Back to School</b><span>School kits &amp; learning support for 4,200+ children</span></div>
+<div class="tile t2"><div class="big">👩‍💻</div><b>Digital Sakhi</b><span>Computer &amp; AI skills for women and students</span></div>
+<div class="tile t3"><div class="big">🌳</div><b>Green Streets</b><span>18,000+ trees planted with local volunteers</span></div>
+<div class="tile t4"><div class="big">❤️</div><b>Care Camps</b><span>Free health check-ups in 18 cities</span></div>
+</div></section>
+
+<section class="about">
+<h2>Voices of Change</h2>
+<p class="sub">Real stories from the people we serve and the volunteers who serve with us.</p>
+<div class="testi">
+<div class="quote"><div class="stars">★★★★★</div><p>"The weekend classes changed my daughter's confidence. She now dreams of becoming a teacher."</p><b>Meena S.</b><small>Parent, Madurai</small></div>
+<div class="quote"><div class="stars">★★★★★</div><p>"Volunteering here taught me teamwork, leadership and the joy of giving back."</p><b>Arun Kumar</b><small>Student Volunteer</small></div>
+<div class="quote"><div class="stars">★★★★★</div><p>"Digital literacy sessions helped our women's group start selling products online."</p><b>Lakshmi R.</b><small>SHG Member, Tirunelveli</small></div>
+</div></section>
+
+<section>
+<h2>Frequently Asked Questions</h2>
+<p class="sub">Everything you need to know before joining us.</p>
+<div class="faq">
+<details><summary>How can I volunteer?</summary><p>Choose a program you like, fill the volunteer form and our team will contact you with the next orientation date.</p></details>
+<details><summary>Can students join?</summary><p>Yes. Students can volunteer on weekends and during holidays, and receive a certificate for their contribution.</p></details>
+<details><summary>Where do you work?</summary><p>We run programs in 18 cities across India, with a strong focus on Tamil Nadu communities.</p></details>
+</div></section>
+
 <section class="volunteer" id="contact">
 <h2>Become a Volunteer</h2>
 <p>Your time can change a life. Join HopeBridge as a volunteer, mentor or community partner and be part of a movement built on kindness and action.</p>
@@ -127,5 +182,17 @@ document.querySelectorAll('.stat b').forEach(el=>{
     const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t)}
       el.textContent=n.toLocaleString('en-IN')+(plus?'+':'')},28)}),{threshold:.5});
   cio.observe(el)});
+</script>
+
+<script>
+// Scroll progress bar
+addEventListener('scroll',()=>{const h=document.documentElement;
+document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+// 3D tilt on cards (ReactBits-style)
+document.querySelectorAll('.card,.tile,.quote').forEach(el=>{
+ el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+ el.addEventListener('mouseleave',()=>el.style.transform='')});
 </script>
 </body></html>
