@@ -97,7 +97,7 @@ section.visible h2::after{width:72px}
 @keyframes hint{0%,100%{transform:translate(-50%,0);opacity:.65}50%{transform:translate(-50%,10px);opacity:1}}
 
 /* --- Full background scroll video --- */
-#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
 #bgShade{position:fixed;inset:0;background:linear-gradient(180deg,rgba(4,30,28,.34),rgba(4,30,28,.18) 45%,rgba(20,12,4,.46));z-index:-1;pointer-events:none}
 body{background:#0b2e2a}
 nav{background:rgba(255,255,255,.86);backdrop-filter:blur(14px)}
@@ -109,7 +109,29 @@ section.volunteer{background:linear-gradient(120deg,rgba(245,158,11,.92),rgba(24
 .marquee{background:rgba(11,46,42,.88)}
 footer{background:rgba(11,46,42,.92);margin:26px 4%;border-radius:28px}
 .stats{position:relative;z-index:2}
-</style></head><body><div id="progress"></div><video id="bgVideo" src="bg.mp4" muted playsinline preload="auto"></video><div id="bgShade"></div>
+
+/* --- Mobile view fix --- */
+@media(max-width:640px){
+ nav{padding:12px 16px}
+ .logo{font-size:19px}
+ .links a{display:none}
+ .links a.btn{display:inline-block;margin:0;padding:9px 16px;font-size:14px}
+ .hero{padding:56px 22px 48px;min-height:78vh}
+ .hero h1{font-size:37px;line-height:1.16}
+ .hero p{font-size:16px;line-height:1.6}
+ .hero a{display:inline-block;padding:12px 20px;font-size:15px;margin:0 8px 10px 0}
+ .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px;margin-top:18px}
+ .stat{padding:18px 10px}.stat b{font-size:27px}.stat span{font-size:13px}
+ section{padding:42px 20px;margin:16px 12px;border-radius:22px}
+ h2{font-size:29px}.sub{font-size:16px}
+ .cards,.gallery,.testi{grid-template-columns:1fr;gap:16px}
+ .card,.quote{padding:24px}
+ .tile{height:190px}
+ .marquee{font-size:13px}
+ footer{flex-direction:column;gap:14px;padding:34px 22px;margin:16px 12px;border-radius:22px}
+ .film-text h2{font-size:34px}
+}
+</style></head><body><div id="progress"></div><canvas id="bgCanvas"></canvas><div id="bgShade"></div>
 <nav><div class="logo">Hope<span>Bridge</span> Foundation</div>
 <div class="links"><a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#impact">Impact</a><a href="#contact" class="btn">Volunteer</a></div></nav>
 
@@ -223,17 +245,32 @@ document.querySelectorAll('.card,.tile,.quote').forEach(el=>{
 </script>
 
 
+
 <script>
-// Scroll-scrub the full background video, frame by frame
-const bg=document.getElementById('bgVideo');
-let target=0,current=0;
+// Frame-by-frame scroll background: 120 frames in 6 sprite sheets
+const cv=document.getElementById('bgCanvas'),ctx=cv.getContext('2d');
+const COLS=4,ROWS=5,PER=20,FRAMES=120,FW=960,FH=540;
+const sheets=[];
+for(let i=1;i<=6;i++){const im=new Image();im.src='sheet0'+i+'.jpg';sheets.push(im)}
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;draw(cur)}
+addEventListener('resize',size);
+let target=0,cur=0,last=-1;
 function setTarget(){const h=document.documentElement;
  target=Math.min(1,Math.max(0,h.scrollTop/(h.scrollHeight-h.clientHeight)))}
 addEventListener('scroll',setTarget,{passive:true});setTarget();
-(function loop(){current+=(target-current)*0.12;
- if(bg.duration&&Math.abs(bg.currentTime-current*bg.duration)>0.01){
-   try{bg.currentTime=current*bg.duration}catch(e){}}
- requestAnimationFrame(loop)})();
-bg.addEventListener('loadedmetadata',()=>{bg.currentTime=0});
+function draw(t){
+ const f=Math.min(FRAMES-1,Math.round(t*(FRAMES-1)));
+ if(f===last)return;
+ const sheet=sheets[Math.floor(f/PER)];
+ if(!sheet.complete||!sheet.naturalWidth)return;
+ last=f;
+ const idx=f%PER,sx=(idx%COLS)*FW,sy=Math.floor(idx/COLS)*FH;
+ const W=cv.width,H=cv.height,scale=Math.max(W/FW,H/FH);
+ const dw=FW*scale,dh=FH*scale;
+ ctx.drawImage(sheet,sx,sy,FW,FH,(W-dw)/2,(H-dh)/2,dw,dh);
+}
+sheets.forEach(im=>im.onload=()=>{last=-1;draw(cur)});
+size();
+(function loop(){cur+=(target-cur)*0.09;draw(cur);requestAnimationFrame(loop)})();
 </script>
 </body></html>
